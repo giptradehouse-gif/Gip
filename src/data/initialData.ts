@@ -1,7 +1,7 @@
 import { Category, Product, StoreSettings } from '../types';
+import brandLogoImg from '../assets/images/gip_brand_logo.jpg';
 
-export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBas-0s3B2JOZlE9MsSvSz2_4KxKJgkVssyBkJtY7zKXDQbHEmsxdThxYJgYfCrBdcRgG3Q--3FkQPWMHAUy6uSaZluNKO8LcSQd7LYv_Nl4heC8PhM7kKPzDT1YVz16oGkKjFpB4UylsXHkt4xAhYtaxyWzL9Gy02yjEYwFVHdJ0bE6z3vCxQtZLQhy4_PyAGd8F9d8IxCfauXGI2My_6A5jsBD3iJZIE89CCubvX8-xXsFuRdIXINwE0K';
+export const BRAND_LOGO_URL = brandLogoImg;
 
 export const HERO_SHOWCASE_URL =
   'https://lh3.googleusercontent.com/aida/ALJJyrDkV1euwPNgTabvQznSWws10E4kU3MEAtrTNAKT-iNcDwVRQ1Ub-pIgPFpT68Lssho1eIoJ_b09Azam3Wz6Xnt0D4AWD1IT81AxR-P8IG7vtFoHObELuOroPgjkBQF42JdQ3c-M2pyEPPNNXqAtdduAqa-Na2PEqvkcUrDUBOZWxIxAD6BSxKtBUX7Xv6cxQgQrN0uGNY7335NvQgM3YyKTS57o_C08ZF0xnsM_arUyYOauQtYy6cYjmqu6TI7ifYw';
