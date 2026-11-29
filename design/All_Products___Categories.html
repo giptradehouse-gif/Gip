@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Products &amp; Categories — G.I.P Trade House</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e17daeb0de767cc1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0284C7',
+        'whatsapp': '#15803D',
+        'on-whatsapp': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0F294A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001B3B',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7F2FF',
+        'light-on-secondary-container': '#003351',
+        'light-tertiary': '#30476A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EBF1FF',
+        'light-on-tertiary-container': '#001B3B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E9F2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container': '#EEF2F7',
+        'light-surface-container-high': '#E4E9F2',
+        'light-surface-container-highest': '#D8DFE9',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#181C22',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B0C8F1',
+        'dark-primary': '#B0C8F1',
+        'dark-on-primary': '#183152',
+        'dark-primary-container': '#0F294A',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#E7F2FF',
+        'dark-tertiary': '#95ACD4',
+        'dark-on-tertiary': '#001B3B',
+        'dark-tertiary-container': '#183152',
+        'dark-on-tertiary-container': '#D5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D131D',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#0D131D',
+        'dark-surface-dim': '#0D131D',
+        'dark-surface-bright': '#293242',
+        'dark-surface-container-lowest': '#080C14',
+        'dark-surface-container-low': '#141B27',
+        'dark-surface-container': '#192231',
+        'dark-surface-container-high': '#222D3F',
+        'dark-surface-container-highest': '#2C384E',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#1B1B1E',
+        'dark-inverse-primary': '#0F294A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Instrument Sans", "Hind Siliguri", sans-serif; }
+    .font-headline, .font-display { font-family: "Red Hat Display", "Hind Siliguri", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface min-h-screen flex flex-col">
+
+  <!-- Sticky Primary Navigation (Shared Shell) -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant/60 shadow-sm">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-3 flex items-center justify-between gap-gutter-lg">
+      <a href="#" class="flex items-center gap-gutter-sm shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBas-0s3B2JOZlE9MsSvSz2_4KxKJgkVssyBkJtY7zKXDQbHEmsxdThxYJgYfCrBdcRgG3Q--3FkQPWMHAUy6uSaZluNKO8LcSQd7LYv_Nl4heC8PhM7kKPzDT1YVz16oGkKjFpB4UylsXHkt4xAhYtaxyWzL9Gy02yjEYwFVHdJ0bE6z3vCxQtZLQhy4_PyAGd8F9d8IxCfauXGI2My_6A5jsBD3iJZIE89CCubvX8-xXsFuRdIXINwE0K" alt="G.I.P Trade House Logo" class="w-11 h-11 rounded object-cover border border-light-outline-variant/60 shadow-sm bg-light-surface" data-stitch-original-src="9405cc7fe8304155===../../uploads/gip-logo-facebook-a517e7.jpg">
+        <div>
+          <span class="font-headline text-title-lg text-light-primary block leading-tight" data-design-text-token="title-lg">G.I.P Trade House</span>
+          <span class="font-body text-label-md text-light-secondary block" data-design-text-token="label-md">Print &amp; Design Studio</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Home</a>
+        <a href="#" class="font-label text-label-lg text-light-secondary border-b-2 border-accent pb-1" data-design-text-token="label-lg">All Products</a>
+        <a href="#categories-list" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Categories</a>
+        <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">About Us</a>
+        <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="relative hidden md:flex items-center w-64">
+          <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-md" aria-hidden="true">search</span>
+          <input id="catalog-search" type="search" placeholder="Search 33 printing categories..." class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low pl-9 pr-4 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-accent focus:bg-light-surface-container-lowest focus-visible:ring-2 focus-visible:ring-accent outline-none">
+        </div>
+        <a href="https://wa.me/8801998078040" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 bg-light-surface-container-low py-8">
+    <div class="max-w-7xl mx-auto px-gutter-lg">
+      <!-- Page Title & Breadcrumb -->
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-gutter-md">
+        <div>
+          <p class="font-label text-label-md text-light-secondary mb-1" data-design-text-token="label-md">Home / All Printing Products</p>
+          <h1 class="font-headline text-display-md text-light-primary" data-design-text-token="display-md">All Products &amp; Categories</h1>
+        </div>
+        <p id="result-count" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">Showing 12 products across 33 categories</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Category Filter Sidebar -->
+        <aside id="categories-list" class="lg:col-span-3 bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm border border-light-outline-variant/50">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-light-outline-variant/40">
+            <h2 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Categories (33)</h2>
+            <button type="button" onclick="selectCat(&#39;All&#39;)" class="font-label text-label-md text-light-secondary hover:underline">Reset</button>
+          </div>
+          <div id="sidebar-cats" class="flex flex-col gap-1 max-h-[620px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+          <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-8">
+    <div class="max-w-7xl mx-auto px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <span class="font-headline text-title-md" data-design-text-token="title-md">G.I.P Trade House — আপনার পরিচয় আপনার ডিজাইনের উপর</span>
+      <span class="font-body text-body-md text-light-outline-variant tabular-nums" data-design-text-token="body-md">WhatsApp Order Desk: 01998078040</span>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="5e87e6521ff3f51d===../../images/prod_visiting_card.jpg|||bb1274fda0bcb0e9===../../images/prod_pvc_id_card.jpg|||bda9168d78ee6ae9===../../images/prod_sticker_label.jpg|||dc635ba3f2be72aa===../../images/prod_banner_rollup.jpg|||f0c822fb78def620===../../images/prod_letterhead_pad.jpg|||949ee078c079a510===../../images/prod_cash_memo.jpg|||4bfaaf72d35ce13d===../../images/prod_food_box.jpg|||bda9168d78ee6ae9===../../images/prod_sticker_label.jpg|||1e8866fef10810ad===../../images/prod_brochure_flyer.jpg|||1e8866fef10810ad===../../images/prod_brochure_flyer.jpg|||f0c822fb78def620===../../images/prod_letterhead_pad.jpg|||dc635ba3f2be72aa===../../images/prod_banner_rollup.jpg">
+    const CATS = [
+      "All", "Visiting Card", "PVC Card", "ID Card", "Banner & Festoon", "Poster", "Flyer & Leaflet",
+      "Brochure & Catalog", "Cash Memo", "Office Pad", "Letterhead", "Envelope", "Money Receipt",
+      "Delivery Challan", "Sticker & Label", "Food Menu", "Packaging Box", "Paper Bag", "Shopping Bag",
+      "T-Shirt Printing", "Mug Printing", "Calendar", "Diary & Notebook", "Invitation Card",
+      "Wedding Card", "Signboard", "X-Banner & Roll-Up Banner", "Wallpaper", "Book & Magazine Printing",
+      "Logo Design", "Social Media Design", "Custom Graphic Design", "Laser Cutting & Engraving", "Lamination & Binding"
+    ];
+
+    const CATALOG = [
+      { name: "Premium Visiting Card", category: "Visiting Card", price: "Starting from ৳650", badge: "Popular", img: "https://lh3.googleusercontent.com/aida/ALJJyrBYUhUs2hDsPmvTpvx0LQjhTjdK9G7zHTqbtkqwdjyLOqgHW-qnbqtbPXjUjBfD9Jf5XGGxaw2fPsyVgdGbvJ24pz0ygQmi0w_wqqCjRaSjzDerlueSZasSn3P1r0IUgqPG5UXj8BLrAttbIrqcCKTrppcFEIJ6AOcjw-u8-cO0xlRPTmAOAMaS98fjP9NhdBusc0FMsnimD-yOAtlbL-iuUQyAT9at68f7AxMoR8mwbpY7qbwEdw7a_FrdRw", desc: "350gsm matte lamination with optional spot UV & foil embossing." },
+      { name: "PVC ID Card", category: "ID Card", price: "Starting from ৳120 / pc", badge: "Best Seller", img: "https://lh3.googleusercontent.com/aida/ALJJyrBlU_4XT_hvrSEhhNN_LaO5yFsuTNi5VA7ZGc84U4jYqlq_mjyV57EKs25dkxUNfJGeCZQ-wRVxMLcw9WdT5_NZ5ixXUCNfAyLimKanT_-SxFkq61zfN5RctMBcDjuAhzi-_FR0vrvC75PwUY-6q92xjj_PJito9OyTGynixOpGqQmsrqjyh1xbRkihDGS4IqXdwSse2Jc2ZFyBOmiPVoIu9XAi42K81659CLSA88lH6e5uyAEYeTRYrtRF", desc: "800-micron glossy PVC ID card with custom printed neck lanyard." },
+      { name: "Customized Sticker", category: "Sticker & Label", price: "Starting from ৳450", badge: "Popular", img: "https://lh3.googleusercontent.com/aida/ALJJyrAAIY4nWpJ1wOwJciC-5ewAOuy5AoJmxnVrK8qbV0Le3TC6OlE7lOL1xWHQJzXJ66Irl16F-TXtwDdgs-t_6sS096UzkXL70B_lIfEfjRIUpVDHJZu-DSKBF71mCzWrhEsqWRDbhSIJv3Adg-kWhZMTMN7_SXz0HG5-OXxDE-G_AFzHiU_f2Kfae2FZ7xc-tw7511w5T_rZHd6w7NaUEB9sPvm6Yf5TAhSq4EoNuRDDb6ijrbkBFBLudT8T7g", desc: "Die-cut waterproof vinyl stickers for packaging and branding." },
+      { name: "Promotional Banner", category: "Banner & Festoon", price: "Starting from ৳25 / sq.ft", badge: "Best Seller", img: "https://lh3.googleusercontent.com/aida/ALJJyrBcPX039D7GrIvjqgSIG3eyxwxAixL1NeYbOAFgaBokK_PSUNKmYNsZifjX0qpzPNGxApWBBicm5_x23JA3GOeJ-A3sZNICoJq1lOKpQYAntI7n8i9js3I_q1u00SmzjOnhg-rfNDVZkmDwkLw8JjAacZfBwew3Szau5WvaIdjti4n5D0iUEoqhiVykIVcs96OMLzyogL_TDfWdmOL5f98fidhKI6xhwFjwuFRtsn3T-NZ2xfLBWIgu2d85yA", desc: "Outdoor PVC flex banner & festoon with vibrant weather-proof ink." },
+      { name: "Business Letterhead", category: "Letterhead", price: "Starting from ৳1,400", badge: "", img: "https://lh3.googleusercontent.com/aida/ALJJyrCFODfOjimoCwT6CgVwegFQoO3Sho4hTcuHxd3xxznPSnmdRzVvn2U0o55Sph4zLtJyDgHqTCQdAB57sNcvd7bAzTMS05gC8i582JJtXwcnG-ILxMaG1J4NQiu_xf2XuENaJ73WdgG0B6LlSDiK-zb3RkXWJ82PfkXmPkpLxzLq-Yo7-ClSIKkHUnVyksZnqSlfTOOWSayNLqZXR5z4fl3HHGBP_Gb4TE63zlqsn7ox8WtI0ohn3fi0XlnUTHox", desc: "100gsm A4 corporate letterhead pad with crisp offset print." },
+      { name: "Cash Memo", category: "Cash Memo", price: "Starting from ৳950", badge: "Popular", img: "https://lh3.googleusercontent.com/aida/ALJJyrAF7Qox_b0SgvHH-Cmgblx5gA1Eqm89bbTZNjwvjDIAe52F_0P1dIXUJb_kOSk5J9zqL8oEAgP_VQtYzTlExk5xdVa8s0eN1NWJIi9CEj5FhzzK3AyaDW-BRBzWIEZ42CgQSGH1uZbWQUBiVEKMfMS3D5gPiP26pQec3kJ_bAHFpOe_eo5WvZEQMjmluCDBp9jucE7PGmqQezUihRbj2M2NktlTQz05SZAmeDpkCG0Fnd507dMkBZil", desc: "Carbonless NCR 2-ply/3-ply numbered cash memo & receipt books." },
+      { name: "Food Packaging Box", category: "Packaging Box", price: "Starting from ৳1,800", badge: "New", img: "https://lh3.googleusercontent.com/aida/ALJJyrACAvsyQRu5aPCPod-yNul7RQoAgxsY6WHsnn2_3Gsk3vYTxUwNAje7seOcj0ceFx2g7IeFTOYlXYXIG-GpWQWIHzO0K31eEN0Yn81MCr7M05UQeTW1c_0SqPnBhASS5oz35WydvBrrsO5MMbD3_TLbpL00oosOKadJFuTmIyIO_vZrxJB6TlIRXKlV_m3LCc0-Wa1bjcTuRjwB1mCZ38sblLSea83NlWw6boWcG7cZ9jTyjLdlgNAf", desc: "Custom printed food-grade takeaway, pizza & burger boxes." },
+      { name: "Product Label", category: "Sticker & Label", price: "Starting from ৳550", badge: "New", img: "https://lh3.googleusercontent.com/aida/ALJJyrAAIY4nWpJ1wOwJciC-5ewAOuy5AoJmxnVrK8qbV0Le3TC6OlE7lOL1xWHQJzXJ66Irl16F-TXtwDdgs-t_6sS096UzkXL70B_lIfEfjRIUpVDHJZu-DSKBF71mCzWrhEsqWRDbhSIJv3Adg-kWhZMTMN7_SXz0HG5-OXxDE-G_AFzHiU_f2Kfae2FZ7xc-tw7511w5T_rZHd6w7NaUEB9sPvm6Yf5TAhSq4EoNuRDDb6ijrbkBFBLudT8T7g", desc: "Glossy & matte adhesive product labels for bottles and jars." },
+      { name: "Brochure", category: "Brochure & Catalog", price: "Starting from ৳2,200", badge: "Best Seller", img: "https://lh3.googleusercontent.com/aida/ALJJyrBzlnNdcf9O2Qj2m2jqwa0x7TPfetbvSGD9cXxA5ZTJzAZZq_b9jOdxDvR6h-vnWDJWLoFzg_AJqQBU4_K56qhRM7C5K_dkfxSaEnolEatAkCIAalgR59yhp6cuTB_uwpyrZXC15CdzrBXIt6xljaSgOR1Xpi-ePLle37SkzL_qHtRC1KEkkgRr0h1SkGHqeO_tO8__zG9CHU3HeivPUiTre_vtLt25VNBgRsK6litjj7rHKEKE3UN-y-FChdrA", desc: "Tri-fold 170gsm art paper company brochures and product catalogs." },
+      { name: "Flyer", category: "Flyer & Leaflet", price: "Starting from ৳1,100", badge: "", img: "https://lh3.googleusercontent.com/aida/ALJJyrBzlnNdcf9O2Qj2m2jqwa0x7TPfetbvSGD9cXxA5ZTJzAZZq_b9jOdxDvR6h-vnWDJWLoFzg_AJqQBU4_K56qhRM7C5K_dkfxSaEnolEatAkCIAalgR59yhp6cuTB_uwpyrZXC15CdzrBXIt6xljaSgOR1Xpi-ePLle37SkzL_qHtRC1KEkkgRr0h1SkGHqeO_tO8__zG9CHU3HeivPUiTre_vtLt25VNBgRsK6litjj7rHKEKE3UN-y-FChdrA", desc: "Full-color A4/A5 promotional flyers for retail & corporate campaigns." },
+      { name: "Office Pad", category: "Office Pad", price: "Starting from ৳1,250", badge: "", img: "https://lh3.googleusercontent.com/aida/ALJJyrCFODfOjimoCwT6CgVwegFQoO3Sho4hTcuHxd3xxznPSnmdRzVvn2U0o55Sph4zLtJyDgHqTCQdAB57sNcvd7bAzTMS05gC8i582JJtXwcnG-ILxMaG1J4NQiu_xf2XuENaJ73WdgG0B6LlSDiK-zb3RkXWJ82PfkXmPkpLxzLq-Yo7-ClSIKkHUnVyksZnqSlfTOOWSayNLqZXR5z4fl3HHGBP_Gb4TE63zlqsn7ox8WtI0ohn3fi0XlnUTHox", desc: "Custom branded A4/A5 writing pads for meetings & conferences." },
+      { name: "Roll-Up Banner", category: "X-Banner & Roll-Up Banner", price: "Starting from ৳1,650", badge: "Popular", img: "https://lh3.googleusercontent.com/aida/ALJJyrBcPX039D7GrIvjqgSIG3eyxwxAixL1NeYbOAFgaBokK_PSUNKmYNsZifjX0qpzPNGxApWBBicm5_x23JA3GOeJ-A3sZNICoJq1lOKpQYAntI7n8i9js3I_q1u00SmzjOnhg-rfNDVZkmDwkLw8JjAacZfBwew3Szau5WvaIdjti4n5D0iUEoqhiVykIVcs96OMLzyogL_TDfWdmOL5f98fidhKI6xhwFjwuFRtsn3T-NZ2xfLBWIgu2d85yA", desc: "33x78 inch aluminum retractable standee for trade shows & offices." }
+    ];
+
+    let activeCat = "All";
+
+    function buildWA(p) {
+      const msg = `আসসালামু আলাইকুম।\nআমি আপনাদের ওয়েবসাইট থেকে একটি প্রোডাক্ট অর্ডার করতে চাই।\nপ্রোডাক্টের নাম: ${p.name}\nপ্রোডাক্ট লিংক: https://giptradehouse.com/products/${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}\nপ্রোডাক্টের মূল্য: ${p.price}\nপ্রোডাক্টের বিস্তারিত: ${p.desc}\nদয়া করে অর্ডারের বিস্তারিত জানাবেন।`;
+      return "https://wa.me/8801998078040?text=" + encodeURIComponent(msg);
+    }
+
+    function renderSidebar() {
+      document.getElementById("sidebar-cats").innerHTML = CATS.map(c => `
+        <button type="button" onclick="selectCat('${c.replace(/'/g, "\\'")}')"
+          class="text-left px-3 py-2 rounded font-label text-label-md transition-colors duration-state-change ${activeCat === c ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary'}">
+          ${c}
+        </button>
+      `).join("");
+    }
+
+    function renderGrid(items) {
+      document.getElementById("result-count").textContent = `Showing ${items.length} products across 33 categories`;
+      document.getElementById("catalog-grid").innerHTML = items.map(p => `
+        <article class="h-full bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm hover:shadow-lg border border-light-outline-variant/50 flex flex-col justify-between transition-transform duration-card-hover hover:-translate-y-1">
+          <div>
+            <div class="relative bg-light-surface-container-low">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-48 object-cover">
+              ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">${p.badge}</span>` : ""}
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-secondary">${p.category}</span>
+              <h3 class="font-headline text-title-lg text-light-primary">${p.name}</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${p.desc}</p>
+              <p class="font-mono text-mono-md text-light-primary tabular-nums pt-1">${p.price}</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md pb-gutter-md pt-gutter-sm">
+            <a href="${buildWA(p)}" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded bg-whatsapp text-on-whatsapp hover:opacity-90">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span class="font-label text-label-lg">Order Now</span>
+            </a>
+          </footer>
+        </article>
+      `).join("");
+    }
+
+    function selectCat(c) {
+      activeCat = c;
+      renderSidebar();
+      if (c === "All") renderGrid(CATALOG);
+      else {
+        const res = CATALOG.filter(p => p.category === c);
+        renderGrid(res.length ? res : CATALOG);
+      }
+    }
+
+    document.getElementById("catalog-search").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      renderGrid(!q ? CATALOG : CATALOG.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+    });
+
+    renderSidebar();
+    renderGrid(CATALOG);
+  </script>
+
+
+</body></html>

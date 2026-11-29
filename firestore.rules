@@ -1,0 +1,219 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email == 'giptradehouse@gmail.com';
+    }
+
+    function isValidSpecs(specs) {
+      return specs is map &&
+        specs.keys().hasOnly(['material', 'printingDetails', 'customization', 'delivery']) &&
+        (!('material' in specs) || (specs.material is string && specs.material.size() <= 300)) &&
+        (!('printingDetails' in specs) || (specs.printingDetails is string && specs.printingDetails.size() <= 300)) &&
+        (!('customization' in specs) || (specs.customization is string && specs.customization.size() <= 300)) &&
+        (!('delivery' in specs) || (specs.delivery is string && specs.delivery.size() <= 300));
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['id', 'slug', 'name', 'category', 'price', 'img', 'desc', 'status', 'featured']) &&
+        data.keys().hasOnly([
+          'id', 'slug', 'name', 'category', 'price', 'numericPrice', 'discountPrice',
+          'badge', 'img', 'gallery', 'desc', 'fullDesc', 'sizes', 'specs', 'tags',
+          'status', 'featured', 'updatedAt'
+        ]) &&
+        data.id is string && isValidId(data.id) &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 160 && data.slug.matches('^[a-z0-9\\-]+$') &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 100 &&
+        data.price is string && data.price.size() >= 1 && data.price.size() <= 80 &&
+        (!('numericPrice' in data) || (data.numericPrice is string && data.numericPrice.size() <= 40)) &&
+        (!('discountPrice' in data) || (data.discountPrice is string && data.discountPrice.size() <= 40)) &&
+        (!('badge' in data) || (data.badge is string && data.badge.size() <= 30 && data.badge in ['Popular', 'Best Seller', 'New', ''])) &&
+        data.img is string && data.img.size() >= 1 && data.img.size() <= 600000 &&
+        (!('gallery' in data) || (data.gallery is list && data.gallery.size() <= 8 && (data.gallery.size() == 0 || (data.gallery[0] is string && data.gallery[0].size() <= 600000)))) &&
+        data.desc is string && data.desc.size() >= 1 && data.desc.size() <= 500 &&
+        (!('fullDesc' in data) || (data.fullDesc is string && data.fullDesc.size() <= 2000)) &&
+        (!('sizes' in data) || (data.sizes is list && data.sizes.size() <= 15 && (data.sizes.size() == 0 || (data.sizes[0] is string && data.sizes[0].size() <= 100)))) &&
+        (!('specs' in data) || isValidSpecs(data.specs)) &&
+        (!('tags' in data) || (data.tags is string && data.tags.size() <= 300)) &&
+        data.status in ['Published', 'Draft'] &&
+        data.featured is bool &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 60));
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll(['id', 'name', 'icon', 'order']) &&
+        data.keys().hasOnly(['id', 'name', 'icon', 'order']) &&
+        data.id is string && isValidId(data.id) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        data.icon is string && data.icon.size() >= 1 && data.icon.size() <= 60 &&
+        data.order is number && data.order >= 0 && data.order <= 1000;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll([
+          'whatsappNumber', 'heroHeadlineBn', 'heroHeadlineEn',
+          'heroSubcopyBn', 'heroSubcopyEn', 'officeAddress', 'businessHours', 'email'
+        ]) &&
+        data.keys().hasOnly([
+          'whatsappNumber', 'heroHeadlineBn', 'heroHeadlineEn',
+          'heroSubcopyBn', 'heroSubcopyEn', 'officeAddress', 'businessHours', 'email', 'updatedAt'
+        ]) &&
+        data.whatsappNumber is string && data.whatsappNumber.size() >= 6 && data.whatsappNumber.size() <= 30 &&
+        data.heroHeadlineBn is string && data.heroHeadlineBn.size() >= 1 && data.heroHeadlineBn.size() <= 200 &&
+        data.heroHeadlineEn is string && data.heroHeadlineEn.size() >= 1 && data.heroHeadlineEn.size() <= 200 &&
+        data.heroSubcopyBn is string && data.heroSubcopyBn.size() >= 1 && data.heroSubcopyBn.size() <= 500 &&
+        data.heroSubcopyEn is string && data.heroSubcopyEn.size() >= 1 && data.heroSubcopyEn.size() <= 500 &&
+        data.officeAddress is string && data.officeAddress.size() >= 1 && data.officeAddress.size() <= 300 &&
+        data.businessHours is string && data.businessHours.size() >= 1 && data.businessHours.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 60));
+    }
+
+    function isValidQuoteRequest(data) {
+      return data.keys().hasAll(['customerName', 'phone', 'category', 'notes', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['customerName', 'phone', 'category', 'notes', 'status', 'createdAt']) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 30 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 100 &&
+        data.notes is string && data.notes.size() >= 1 && data.notes.size() <= 2000 &&
+        data.status in ['new', 'contacted', 'completed'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidChatLog(data) {
+      return data.keys().hasAll(['type', 'customerMessage', 'whatsappNumber', 'createdAt']) &&
+        data.keys().hasOnly([
+          'type', 'customerName', 'customerPhone', 'customerMessage',
+          'productName', 'selectedSize', 'quantity', 'whatsappNumber', 'page', 'createdAt'
+        ]) &&
+        data.type in ['product_order', 'custom_quote', 'general_chat'] &&
+        (!('customerName' in data) || (data.customerName is string && data.customerName.size() <= 120)) &&
+        (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 30)) &&
+        data.customerMessage is string && data.customerMessage.size() >= 1 && data.customerMessage.size() <= 2000 &&
+        (!('productName' in data) || (data.productName is string && data.productName.size() <= 160)) &&
+        (!('selectedSize' in data) || (data.selectedSize is string && data.selectedSize.size() <= 100)) &&
+        (!('quantity' in data) || (data.quantity is string && data.quantity.size() <= 60)) &&
+        data.whatsappNumber is string && data.whatsappNumber.size() >= 6 && data.whatsappNumber.size() <= 30 &&
+        (!('page' in data) || (data.page is string && data.page.size() <= 60)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserInput(data) {
+      return data.keys().hasAll(['inputType', 'value', 'createdAt']) &&
+        data.keys().hasOnly(['inputType', 'value', 'page', 'metadata', 'createdAt']) &&
+        data.inputType in ['search', 'quote_form', 'quick_chat', 'whatsapp_click'] &&
+        data.value is string && data.value.size() >= 1 && data.value.size() <= 2000 &&
+        (!('page' in data) || (data.page is string && data.page.size() <= 60)) &&
+        (!('metadata' in data) || (data.metadata is string && data.metadata.size() <= 300)) &&
+        data.createdAt is timestamp;
+    }
+
+    // Connection health check doc
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Legacy admins path locked down; admin permission is strictly restricted to giptradehouse@gmail.com
+    match /admins/{adminUid} {
+      allow read, write: if false;
+    }
+
+    // Public catalog: products
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) && incoming().id == productId;
+      allow update: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'name', 'category', 'price', 'numericPrice', 'discountPrice',
+          'badge', 'img', 'gallery', 'desc', 'fullDesc', 'sizes', 'specs', 'tags',
+          'status', 'featured', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // Public catalog: categories
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(categoryId) && isValidCategory(incoming()) && incoming().id == categoryId;
+      allow update: if isAdmin() && isValidId(categoryId) && isValidCategory(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'icon', 'order']);
+      allow delete: if isAdmin() && isValidId(categoryId);
+    }
+
+    // Public storefront settings
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(settingId) && isValidSettings(incoming());
+      allow update: if isAdmin() && isValidId(settingId) && isValidSettings(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'whatsappNumber', 'heroHeadlineBn', 'heroHeadlineEn',
+          'heroSubcopyBn', 'heroSubcopyEn', 'officeAddress', 'businessHours', 'email', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Customer Quote Requests (Public create with server time + strict PII read/update/delete for Admin only)
+    match /quote_requests/{requestId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(requestId) && isValidQuoteRequest(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(requestId) && isValidQuoteRequest(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().customerName == existing().customerName &&
+        incoming().phone == existing().phone &&
+        incoming().category == existing().category &&
+        incoming().notes == existing().notes &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(requestId);
+    }
+
+    // Customer Chat & WhatsApp Order Logs (Public create with server time + Admin-only read/delete)
+    match /chat_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isValidChatLog(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(logId);
+    }
+
+    // Customer Storefront Inputs (Public create with server time + Admin-only read/delete)
+    match /user_inputs/{inputId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(inputId) && isValidUserInput(incoming()) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(inputId);
+    }
+  }
+}

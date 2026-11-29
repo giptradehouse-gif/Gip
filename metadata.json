@@ -1,0 +1,6 @@
+{
+  "name": "G.I.P Trade House",
+  "description": "Commercial, digital, and offset printing, packaging, and custom graphic design storefront for G.I.P Trade House Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

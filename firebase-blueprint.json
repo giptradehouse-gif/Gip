@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Printing product item in the G.I.P Trade House catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "price": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "numericPrice": { "type": "string", "maxLength": 40 },
+        "discountPrice": { "type": "string", "maxLength": 40 },
+        "badge": { "type": "string", "enum": ["Popular", "Best Seller", "New", ""], "maxLength": 30 },
+        "img": { "type": "string", "minLength": 1, "maxLength": 600000 },
+        "gallery": { "type": "array", "description": "Up to 8 product image URLs" },
+        "desc": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "fullDesc": { "type": "string", "maxLength": 2000 },
+        "sizes": { "type": "array", "description": "Available print sizes or finishes" },
+        "specs": { "type": "object", "description": "Material, printing, customization, and delivery details" },
+        "tags": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Published", "Draft"], "maxLength": 20 },
+        "featured": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "category", "price", "img", "desc", "status", "featured"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Printing product category displayed on storefront and filter sidebar.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "name", "icon", "order"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront banner copy, WhatsApp number, and studio contact details.",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "heroHeadlineBn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "heroHeadlineEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "heroSubcopyBn": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "heroSubcopyEn": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "officeAddress": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "businessHours": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "whatsappNumber",
+        "heroHeadlineBn",
+        "heroHeadlineEn",
+        "heroSubcopyBn",
+        "heroSubcopyEn",
+        "officeAddress",
+        "businessHours",
+        "email"
+      ]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Customer custom printing quote inquiry submitted from Contact / Quote form.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "notes": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "completed"], "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "phone", "category", "notes", "status", "createdAt"]
+    },
+    "ChatLog": {
+      "title": "ChatLog",
+      "description": "Customer chat message, WhatsApp order intent, or studio inquiry saved to Firestore.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["product_order", "custom_quote", "general_chat"], "maxLength": 30 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "customerMessage": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "selectedSize": { "type": "string", "maxLength": 100 },
+        "quantity": { "type": "string", "maxLength": 60 },
+        "whatsappNumber": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "page": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "customerMessage", "whatsappNumber", "createdAt"]
+    },
+    "UserInput": {
+      "title": "UserInput",
+      "description": "General customer storefront inputs such as product searches and category inquiries.",
+      "type": "object",
+      "properties": {
+        "inputType": { "type": "string", "enum": ["search", "quote_form", "quick_chat", "whatsapp_click"], "maxLength": 30 },
+        "value": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "page": { "type": "string", "maxLength": 60 },
+        "metadata": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inputType", "value", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Printing products catalog managed by the store owner."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Printing categories and display ordering."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront settings document (/settings/store)."
+    },
+    "/quote_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Customer quote submissions (PII protected: admin-only read/update/delete)."
+    },
+    "/chat_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ChatLog" },
+      "description": "Customer chat and WhatsApp order logs (PII protected: admin-only read/delete)."
+    },
+    "/user_inputs/{inputId}": {
+      "schema": { "$ref": "#/entities/UserInput" },
+      "description": "Customer input submissions across search and storefront forms (admin-only read/delete)."
+    }
+  }
+}
